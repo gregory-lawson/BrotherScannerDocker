@@ -2,7 +2,7 @@
 # Scan-to-PC daemon (SKEY_DAEMON=openskey, doc/setup.md) and its mock device
 # for the end-to-end tests, built from a pinned commit of
 # https://github.com/PhilippMundhenk/openskey (#188).
-FROM rust:1-slim-bookworm AS openskey
+FROM rust:1-slim-trixie AS openskey
 ARG OPENSKEY_REPO=https://github.com/PhilippMundhenk/openskey.git
 ARG OPENSKEY_REF=b986735ad4ced6be874e97a898dae2a5b6907b66
 RUN <<EOF
@@ -14,7 +14,7 @@ cd /src && git checkout --quiet "$OPENSKEY_REF" && \
 cargo build --release --bins
 EOF
 
-FROM python:slim-bookworm
+FROM python:slim-trixie
 
 RUN --mount=type=bind,source=requirements.txt,target=/tmp/requirements.txt <<EOF
 apt-get update && \
